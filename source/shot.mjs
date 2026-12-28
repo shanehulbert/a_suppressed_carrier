@@ -1,0 +1,7 @@
+import {chromium} from 'playwright-core'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.png':'image/png'};
+export const serve=(port=0)=>new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join('web',decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{a.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});a.end(d)})}).listen(port,()=>r(s))});
+export const open=async(opt={},q='?test&textures=light')=>{const s=await serve(),b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+ const c=await b.newContext({viewport:{width:1280,height:720},...opt});const p=await c.newPage();const log=[];p.on('console',m=>log.push(m.type()+': '+m.text()));p.on('pageerror',e=>log.push('PAGEERROR '+e.stack));p.on('requestfailed',r=>log.push('FAILED '+r.url()));p.on('response',r=>r.status()>=400&&log.push(r.status()+' '+r.url()));
+ if(opt.init)await p.addInitScript(opt.init);
+ await p.goto(`http://localhost:${s.address().port}/${q}`);await p.waitForSelector('#buttons:not([hidden])',{timeout:60000}).catch(()=>log.push('NOT READY'));return{p,log,url:`http://localhost:${s.address().port}/`,close:async()=>{await b.close();s.close()}}};

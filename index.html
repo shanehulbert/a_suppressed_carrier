@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A Suppressed Carrier</title>
+<meta name="description" content="A virtual reality work by Shane Hulbert, for headset, computer and phone.">
+<meta name="theme-color" content="#e1e9f2">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A walkable 3D world: a giant horn and a loudspeaker wall facing each other across open ground"></canvas>
+
+<main id="title">
+  <div class="words">
+    <h1>A Suppressed Carrier</h1>
+    <p class="by">Shane Hulbert</p>
+  </div>
+  <div class="ways">
+    <p id="loading" role="status">Loading</p>
+    <div id="buttons" hidden>
+      <button id="enter-vr" hidden>Enter in VR</button>
+      <button id="enter">Enter</button>
+    </div>
+    <p id="how"></p>
+    <p class="note">Work in progress. The sounds are placeholders.</p>
+  </div>
+</main>
+
+<div id="walking" hidden>
+  <p id="hint" role="status"></p>
+  <div id="corner">
+    <button id="mute" aria-pressed="false">Sound off</button>
+    <button id="leave">Leave</button>
+  </div>
+  <div id="stick" hidden><i></i></div>
+</div>
+<div id="fade"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
