@@ -170,10 +170,15 @@ document.addEventListener('visibilitychange', () => { if (state !== 'title') sou
 const hands = [0, 1].map(i => ({ i, grip: renderer.xr.getControllerGrip(i), aim: renderer.xr.getController(i), source: null, pressed: 0, holding: false, last: 0, walk: false }));
 let arrived = false, turned = false, comingDown = false, grabbed = null;
 
-/** Distance from a hand to the nearest rung or rail. */
+/** The nearest rung or rail to a hand: how far it is, and which ladder it belongs to. */
 function reachOf(hand) {
   const p = place(hand).getWorldPosition(scratch);
-  return Math.min(...world.ladder.holds.map(b => b.distanceToPoint(p)));
+  let best = { far: Infinity };
+  for (const ladder of world.ladders) for (const b of ladder.holds) {
+    const far = b.distanceToPoint(p);
+    if (far < best.far) best = { far, ladder };
+  }
+  return best;
 }
 const place = hand => hand.grip.visible ? hand.grip : hand.aim;
 
@@ -184,8 +189,10 @@ for (const hand of hands) {
     hand.aim.addEventListener(button + 'start', () => {
       hand.pressed++;
       if (hand.holding) return;
-      if (reachOf(hand) <= REACH) {
-        if (!hands.some(h => h.holding)) comingDown = body.feet.y > world.ladder.top.y - 0.2;
+      const near = reachOf(hand);
+      if (near.far <= REACH) {
+        body.ladder = near.ladder;
+        if (!hands.some(h => h.holding)) comingDown = body.feet.y > near.ladder.top.y - 0.2;
         hand.holding = true; hand.last = place(hand).position.y; grabbed = hand;
         hand.source?.gamepad?.hapticActuators?.[0]?.pulse?.(0.5, 40);
       } else if (button === 'select' && !(hand.source?.gamepad?.axes.length >= 4)) hand.walk = true;   // bare hands: pinch and hold to walk
@@ -323,6 +330,7 @@ function frame(time, xrFrame) {
   else if (state === 'headset' && renderer.xr.isPresenting) headsetFrame(dt, xrFrame);
   if (state !== 'title') { lift.position.y = body.lift; sound.update(head, forward, up); }
   else camera.getWorldPosition(head);
+  world.animate(time / 1000);
   world.sky.position.copy(head);
   renderer.render(world.scene, camera);
 }

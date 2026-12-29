@@ -1,0 +1,2 @@
+import {levels} from '../web/sound.js';const d=v=>v<1e-4?'  -  ':(20*Math.log10(v)).toFixed(0).padStart(4)+' ';
+for(const [n,...p] of [['bunker',0,1.6,-7],['walkway',0,4.4,-5],['door',-4.2,1.6,-6.3],['beside bunker',-6,1.6,-6],['mouth',0,1.6,2.5],['start',0,1.6,20.6],['27',0,1.6,27],['30',0,1.6,30],['33',0,1.6,33],['front L',3,1.6,37],['front mid',0,1.6,37],['front R',-3,1.6,37],['roof',2,11.8,42],['behind',3,1.6,47]]){const l=levels(...p);console.log(n.padEnd(14),Object.entries(l).map(([k,v])=>k+d(v)).join(' '))}

@@ -9,4 +9,4 @@ one(){ f=$1; w=$2; n=$(basename $f .jpg | sed 's/quest_//'); W=$(ffprobe -v erro
  done; echo done $n; }
 export -f one; export K
 ls $1/*.jpg | grep -v Cables | xargs -P 4 -I{} bash -c 'one {} '$2
-ffmpeg -v error -y -i $1/quest_Wall_Cables.jpg $2/textures/cables.png
+[ -f $1/quest_Wall_Cables.jpg ] && ffmpeg -v error -y -i $1/quest_Wall_Cables.jpg $2/textures/cables.png
