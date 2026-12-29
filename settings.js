@@ -5,7 +5,7 @@ export const settings = {
   // If you replace a file by hand, also delete its line from sounds/loops.json.
   sounds: {
     song:    { file: 'sounds/wall_song.mp3',    loudness: 0.8 },    // the wall from a distance
-    voices:  { file: 'sounds/wall_voices.mp3',  loudness: 0.9 },    // the wall up close: left channel = left voice, right = right
+    voices:  { file: 'sounds/wall_voices.mp3',  loudness: 0.9, stream: true },    // the wall up close: left channel = left voice, right = right
     horn:    { file: 'sounds/horn.mp3',         loudness: 0.8, stream: true },
     whisper: { file: 'sounds/bunker_whisper.mp3', loudness: 0.8 },  // only inside the bunker
     air:     { file: 'sounds/bunker_air.mp3',   loudness: 0.8 },   // the hiss of compressed air

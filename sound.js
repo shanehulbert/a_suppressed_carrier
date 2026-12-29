@@ -1,4 +1,4 @@
-// All the sound. The longest recording streams, so a phone does not have to hold it in memory.
+// All the sound. The long recordings stream, so a phone does not have to hold them in memory.
 //  - The horn is loudest at its mouth. The wall's song is loudest across the open ground and near the wall.
 //    Both fade evenly in decibels, so the change feels steady over the whole walk.
 //  - Close to the wall the song gives way to two voices, one on each side. On the left you hear only
